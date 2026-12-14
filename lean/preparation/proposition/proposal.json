@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, let $P(n)$ mean that there exist an integer $t\\ge 2$ and pairwise distinct positive integers $a_1,\\ldots,a_t$ satisfying\n$$\\frac{n}{2^n}=\\sum_{k=1}^t \\frac{a_k}{2^{a_k}}.$$\nDoes $P(n)$ hold for every positive integer $n$?",
+      "id": "every-positive-integer-has-a-weighted-binary-split",
+      "lean_fragment": "def erdos261FiniteSplit (n : ℕ) : Prop :=\n  ∃ t : ℕ, 2 ≤ t ∧ ∃ a : Fin t → ℕ,\n    Function.Injective a ∧ (∀ k, 1 ≤ a k) ∧\n      (n : ℚ) / (2 : ℚ)^n = ∑ k : Fin t, (a k : ℚ) / (2 : ℚ)^(a k)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → erdos261FiniteSplit n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-865df6f567dc4ade6ab0049e0387952d10beea8d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition can be proved by establishing a split for every positive integer. Its negation can be proved by exhibiting a positive integer for which no split exists.",
+      "credit": "Erdős and Graham posed the positive integer question in their 1980 monograph. Erdős had asked a related question for every integer in 1975, with each summand index larger than the input. His chapter published in October 1988 records the universal question as open. Tengely, Ulas and Zygadło checked the range through ten thousand, with their theorem on short splits supplying witnesses for one. Linmiao Xu formalized the finite verification through ten thousand in Lean.",
+      "motivation": "Erdős and Graham asked whether every positive integer has a weighted binary split using at least two distinct positive integers.",
+      "statement": "For a positive integer $n$, let $P(n)$ mean that there exist an integer $t\\ge 2$ and pairwise distinct positive integers $a_1,\\ldots,a_t$ satisfying\n$$\\frac{n}{2^n}=\\sum_{k=1}^t \\frac{a_k}{2^{a_k}}.$$\nDoes $P(n)$ hold for every positive integer $n$?",
+      "title": "Erdős–Graham weighted binary splits for every positive integer"
+    },
+    "zh": {
+      "contribution": "证明每个正整数都有合格拆分即可肯定原问。给出一个不存在任何合格拆分的正整数即可否定原问。",
+      "credit": "Erdős 与 Graham 在 1980 年专书中提出正整数版本。Erdős 在 1975 年提出了面向每个整数的相关问法，并要求每个求和下标都大于输入。其 1988 年 10 月出版的章节记载全称问仍开放。Tengely、Ulas 与 Zygadło 核验了二至一万，并在关于短拆分的定理中给出输入一的见证。Linmiao Xu 在 Lean 中验证了一至一万。",
+      "motivation": "Erdős 与 Graham 问，每个正整数都能用至少两个互异的正整数作加权二进制拆分吗？",
+      "statement": "对正整数 $n$，设 $P(n)$ 表示存在整数 $t\\ge 2$ 和两两不同的正整数 $a_1,\\ldots,a_t$，使得\n$$\\frac{n}{2^n}=\\sum_{k=1}^t \\frac{a_k}{2^{a_k}}.$$\n是否每个正整数 $n$ 都满足 $P(n)$？",
+      "title": "Erdős–Graham 问题：每个正整数的加权二进制拆分"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-172527-A86F-EveryPositiveIntegerHasAWeightedBinarySplit",
+  "review_scope": {
+    "boundary_cases": "输入零未进入全称断言的正数范围。最小的正输入一仍需要合格拆分。项数下限排除零项和单项。",
+    "correspondence": {
+      "conclusion": "冻结目标断言每个正整数都有合格见证。证明其否定给出一个不存在任何合格拆分的正整数反例。",
+      "correspondence": "双语稿的拆分条件对应有限索引函数、单射、求和项为正和有理数等式。Lean 的全称量词及正性条件覆盖所有正整数。",
+      "definitions": "每个正整数的权重等于该整数除以二的相应次幂。拆分是在有理数中把输入权重表示为有限个项的权重之和。",
+      "hypotheses": "输入和每个求和项都是正整数。每个见证至少有两项，各项两两不同。把见证按大小排序保留有理数和。",
+      "reviewer": "site-review-QFNvVYa9AFUsxYbW6Nh0sVcFG7J4itaqVODSSeAUN7M",
+      "scope": "1980 年正整数问题确定目标。1975 年整数问法和后来针对有限输入的计算各有单独文献依据。1988 年脚注确定该章出版时的开放记录。",
+      "source_statement": "1980 年专书印刷第 63 页第二问，承接同一有限和等式，询问是否每个正整数都有这样的拆分。"
+    },
+    "dependencies": "冻结目标使用 Mathlib 的自然数、有理数、有限求和和相应量词或集合记法。解答文献用于归功和解释已知范围。",
+    "domains": "输入和见证项按正整数取值，项数为至少为二的自然数，等式在有理数中求值。二的各个幂都非零。",
+    "nonvacuity": "输入一可用四、五和六的权重之和表示。有限范围的见证说明这些输入确有拆分，超出范围的输入仍属于冻结命题。",
+    "preparer": "site-publication-865df6f567dc4ade6ab0049e0387952d10beea8d",
+    "reviewer": "site-review-QFNvVYa9AFUsxYbW6Nh0sVcFG7J4itaqVODSSeAUN7M",
+    "source_sha256": "aac122780ab9c30d9967439e4d320e5df3c0b17b01032f05bb74e44ef4509d75",
+    "target_digest": "02c791def5eee873a175e163d93b6e5ee4524aeaec18d67245747b81cb9393f9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "1980 monograph, printed page 63, question “For all n?” following the finite sum. The related 1975 formulation asks about every integer with the summation indices strictly larger than the input.",
+    "path": "README.md",
+    "prior_credit": "Erdős gave an early formulation. Tengely, Ulas and Zygadło verified a finite range. Linmiao Xu verified the range through ten thousand in Lean.",
+    "revision": "865df6f567dc4ade6ab0049e0387952d10beea8d",
+    "sha256": "aac122780ab9c30d9967439e4d320e5df3c0b17b01032f05bb74e44ef4509d75"
+  },
+  "source_digest": "aac122780ab9c30d9967439e4d320e5df3c0b17b01032f05bb74e44ef4509d75",
+  "sources": {
+    "README.md": {
+      "sha256": "aac122780ab9c30d9967439e4d320e5df3c0b17b01032f05bb74e44ef4509d75"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef erdos261FiniteSplit (n : ℕ) : Prop :=\n  ∃ t : ℕ, 2 ≤ t ∧ ∃ a : Fin t → ℕ,\n    Function.Injective a ∧ (∀ k, 1 ≤ a k) ∧\n      (n : ℚ) / (2 : ℚ)^n = ∑ k : Fin t, (a k : ℚ) / (2 : ℚ)^(a k)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → erdos261FiniteSplit n\n",
+    "state": "preparing",
+    "target_digest": "02c791def5eee873a175e163d93b6e5ee4524aeaec18d67245747b81cb9393f9"
+  },
+  "target_id": "proposition"
+}
