@@ -15,14 +15,14 @@
       "state": "preparing",
       "target_digest": "02c791def5eee873a175e163d93b6e5ee4524aeaec18d67245747b81cb9393f9",
       "source": {
-        "revision": "ee8190c50d7f9476fcd222a8122795c4e7dd6cb9",
+        "revision": "865df6f567dc4ade6ab0049e0387952d10beea8d",
         "path": "README.md",
-        "sha256": "c79328f11b565763c78648e5584781849d01e2a81e05bdcc9842fa16093334ee",
+        "sha256": "aac122780ab9c30d9967439e4d320e5df3c0b17b01032f05bb74e44ef4509d75",
         "authors": [
           "Paul Erdős",
           "Ronald L. Graham"
         ],
-        "locator": "1980 monograph, printed page 63, question “For all n?” following the finite sum. Erdős posed the positive-integer version earlier in his 1975 article.",
+        "locator": "1980 monograph, printed page 63, question “For all n?” following the finite sum. The related 1975 formulation asks about every integer with the summation indices strictly larger than the input.",
         "prior_credit": "Erdős gave an early formulation. Tengely, Ulas and Zygadło verified a finite range. Linmiao Xu verified the range through ten thousand in Lean."
       },
       "reading": {
