@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "02c791def5eee873a175e163d93b6e5ee4524aeaec18d67245747b81cb9393f9",
-      "source": {
-        "revision": "865df6f567dc4ade6ab0049e0387952d10beea8d",
-        "path": "README.md",
-        "sha256": "aac122780ab9c30d9967439e4d320e5df3c0b17b01032f05bb74e44ef4509d75",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "1980 monograph, printed page 63, question “For all n?” following the finite sum. The related 1975 formulation asks about every integer with the summation indices strictly larger than the input.",
-        "prior_credit": "Erdős gave an early formulation. Tengely, Ulas and Zygadło verified a finite range. Linmiao Xu verified the range through ten thousand in Lean."
-      },
       "reading": {
         "en": {
           "statement": "For a positive integer $n$, let $P(n)$ mean that there exist an integer $t\\ge 2$ and pairwise distinct positive integers $a_1,\\ldots,a_t$ satisfying\n$$\\frac{n}{2^n}=\\sum_{k=1}^t \\frac{a_k}{2^{a_k}}.$$\nDoes $P(n)$ hold for every positive integer $n$?",
@@ -36,7 +23,44 @@
           "title": "Erdős–Graham 问题：每个正整数的加权二进制拆分",
           "value": "目标允许证明所有正整数都满足条件，也允许用一个正整数反例否证。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "输入零未进入全称断言的正数范围。最小的正输入一仍需要合格拆分。项数下限排除零项和单项。",
+        "correspondence": {
+          "conclusion": "冻结目标断言每个正整数都有合格见证。证明其否定给出一个不存在任何合格拆分的正整数反例。",
+          "correspondence": "双语稿的拆分条件对应有限索引函数、单射、求和项为正和有理数等式。Lean 的全称量词及正性条件覆盖所有正整数。",
+          "definitions": "每个正整数的权重等于该整数除以二的相应次幂。拆分是在有理数中把输入权重表示为有限个项的权重之和。",
+          "hypotheses": "输入和每个求和项都是正整数。每个见证至少有两项，各项两两不同。把见证按大小排序保留有理数和。",
+          "reviewer": "site-review-QFNvVYa9AFUsxYbW6Nh0sVcFG7J4itaqVODSSeAUN7M",
+          "scope": "1980 年正整数问题确定目标。1975 年整数问法和后来针对有限输入的计算各有单独文献依据。1988 年脚注确定该章出版时的开放记录。",
+          "source_statement": "1980 年专书印刷第 63 页第二问，承接同一有限和等式，询问是否每个正整数都有这样的拆分。"
+        },
+        "dependencies": "冻结目标使用 Mathlib 的自然数、有理数、有限求和和相应量词或集合记法。解答文献用于归功和解释已知范围。",
+        "domains": "输入和见证项按正整数取值，项数为至少为二的自然数，等式在有理数中求值。二的各个幂都非零。",
+        "evidence": {
+          "audit_sha256": "58bf6cbf22d5758c34b6721a1ca8004bfbd22713ae81b49090b9e0d75b335d7d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6440539efcefee5a13e7cf9034445db0c47e42ce091de7a0f078fa2533ec9f29"
+        },
+        "nonvacuity": "输入一可用四、五和六的权重之和表示。有限范围的见证说明这些输入确有拆分，超出范围的输入仍属于冻结命题。",
+        "preparer": "site-publication-865df6f567dc4ade6ab0049e0387952d10beea8d",
+        "reviewer": "site-review-QFNvVYa9AFUsxYbW6Nh0sVcFG7J4itaqVODSSeAUN7M",
+        "source_sha256": "aac122780ab9c30d9967439e4d320e5df3c0b17b01032f05bb74e44ef4509d75",
+        "target_digest": "02c791def5eee873a175e163d93b6e5ee4524aeaec18d67245747b81cb9393f9"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "1980 monograph, printed page 63, question “For all n?” following the finite sum. The related 1975 formulation asks about every integer with the summation indices strictly larger than the input.",
+        "path": "README.md",
+        "prior_credit": "Erdős gave an early formulation. Tengely, Ulas and Zygadło verified a finite range. Linmiao Xu verified the range through ten thousand in Lean.",
+        "revision": "865df6f567dc4ade6ab0049e0387952d10beea8d",
+        "sha256": "aac122780ab9c30d9967439e4d320e5df3c0b17b01032f05bb74e44ef4509d75"
+      },
+      "state": "ready",
+      "target_digest": "02c791def5eee873a175e163d93b6e5ee4524aeaec18d67245747b81cb9393f9"
     }
   }
 }
