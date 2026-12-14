@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "正性条件排除输入零，但保留最小正输入一。允许恰好两项，同时排除单项，并将所有见证项约束为正整数。",
+      "clause": "every-positive-integer-has-a-weighted-binary-split",
+      "conclusion": "每个正整数都应有满足精确有理数等式的见证。否证需要一个正输入，使任何满足项数、正性和互异条件的列表都无法满足等式。",
+      "definitions": "有限索引集上的函数列出各项，单射条件保证各项互异。自然数转成有理数后除以二的对应幂，有限和逐项使用同一权重。",
+      "dependencies": "对照的命题只依赖冻结文件中的拆分定义以及 Mathlib 的自然数、有理数和有限和。原文和后续成果提供出处及归功。",
+      "hypotheses": "目标要求输入为正。见证项也逐项为正，且项数下限为二。排序使任意合格见证与文献中的严格递增写法对应，有限和相同。",
+      "nonvacuity": "定理 2.5 为输入一给出了三项拆分，其中一组使用四、五和六。此例可通过把权重换成同分母的有理数直接核对。",
+      "quantifiers": "外层覆盖每个正整数输入。给定输入后，内层存在量词选择项数和互异正整数项，各输入可使用不同的见证。",
+      "scope_and_credit": "原目标取自 Erdős 与 Graham 的 1980 年正整数提问。1975 年原刊保留每个整数和下标更大的问法。1988 年章节明确记录全称问开放。Tengely、Ulas 与 Zygadło 和 Linmiao Xu 的有限结果各以其实际覆盖范围归功。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6440539efcefee5a13e7cf9034445db0c47e42ce091de7a0f078fa2533ec9f29",
+  "repository": "lean4human/L4H-20261214-172527-A86F-EveryPositiveIntegerHasAWeightedBinarySplit",
+  "reviewer_operation": "site-review-QFNvVYa9AFUsxYbW6Nh0sVcFG7J4itaqVODSSeAUN7M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "专书第 63 页第二问沿用第一个问题的完整拆分条件，并把外层问题扩到每个正整数。双语稿与 Lean 都保留这一范围和精确等式。证明目标给出肯定答案，证明否定需指向一个没有任何合格拆分的正输入。1975 年的相关问法和后来有限检查各有自己的引文位置。",
+  "source_digest": "aac122780ab9c30d9967439e4d320e5df3c0b17b01032f05bb74e44ef4509d75",
+  "target_id": "proposition"
+}
