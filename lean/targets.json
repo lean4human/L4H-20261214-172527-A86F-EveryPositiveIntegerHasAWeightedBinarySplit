@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-172527-A86F-EveryPositiveIntegerHasAWeightedBinarySplit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "02c791def5eee873a175e163d93b6e5ee4524aeaec18d67245747b81cb9393f9",
+      "source": {
+        "revision": "bb056cd1160d8e5fdac36dbaa1507f9f1c67e032",
+        "path": "README.md",
+        "sha256": "e97aff699d6c8e7fa022c61eec98f9bd92365249d266624e23f9a1968ac5d49e",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "1980 monograph, printed page 63, question “For all n?” following the finite sum. Erdős posed the positive-integer version earlier in his 1975 article.",
+        "prior_credit": "Erdős gave an early formulation. Tengely, Ulas and Zygadło verified a finite range. Linmiao Xu verified the range through ten thousand in Lean."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, let $P(n)$ mean that there exist an integer $t\\ge 2$ and pairwise distinct positive integers $a_1,\\ldots,a_t$ satisfying\n$$\\frac{n}{2^n}=\\sum_{k=1}^t \\frac{a_k}{2^{a_k}}.$$\nDoes $P(n)$ hold for every positive integer $n$?",
+          "title": "Erdős–Graham weighted binary splits for every positive integer",
+          "value": "The target allows a proof for all positive integers or a counterexample among them."
+        },
+        "zh": {
+          "statement": "对正整数 $n$，设 $P(n)$ 表示存在整数 $t\\ge 2$ 和两两不同的正整数 $a_1,\\ldots,a_t$，使得\n$$\\frac{n}{2^n}=\\sum_{k=1}^t \\frac{a_k}{2^{a_k}}.$$\n是否每个正整数 $n$ 都满足 $P(n)$？",
+          "title": "Erdős–Graham 问题：每个正整数的加权二进制拆分",
+          "value": "目标允许证明所有正整数都满足条件，也允许用一个正整数反例否证。"
+        }
+      }
+    }
+  }
 }
